@@ -1,0 +1,104 @@
+[arch] $ echo before > /etc/zmxstate; echo before > /home/marker; sync 
+ 
+rc=0
+[arch] $ uname -r 
+6.18.64-1-lts 
+rc=0
+[arch] $ rm -f /etc/resolv.conf; echo nameserver 10.0.2.3 > /etc/resolv.conf 
+ 
+rc=0
+[arch] $ snapper --no-dbus -c root --machine-readable csv list --columns number,type,description 
+number,type,description
+0,single,current 
+rc=0
+[arch] $ pacman-key --init >/dev/null 2>&1; pacman-key --populate >/dev/null 2>&1; pacman -Syu --noconfirm 2>&1 | tail  
+==> Initcpio image generation successful
+(17/18) Reloading system bus configuration...
+(18/18) Performing snapper post snapshots for the following configurations...
+==> root: 2
+linux 7.3.11.arch1-2
+linux-lts 6.18.71-2 
+rc=0
+[arch] $ echo after > /etc/zmxstate; echo after > /home/marker; df -h /boot | tail -1 
+/dev/vda2       1.5G   84M  1.3G   7% /boot 
+rc=0
+[arch] $ uname -r; cat /etc/zmxstate; cat /home/marker; ls /boot /usr/lib/zmxos/boot /usr/lib/modules; snapper --no-dbu 
+6.18.64-1-lts
+after
+after
+/boot:
+efi
+grub
+initramfs-linux-lts.img
+initramfs-linux.img
+lost+found
+vmlinuz-linux
+vmlinuz-linux-lts
+
+/usr/lib/modules:
+6.18.71-2-lts
+7.3.11-arch1-2
+
+/usr/lib/zmxos/boot:
+initramfs-linux-lts.img
+initramfs-linux.img
+vmlinuz-linux
+vmlinuz-linux-lts
+number,type,description
+0,single,current
+1,pre,pacman -Syu --noconfirm
+2,post,archlinux-keyring audit base boost-libs ca-certificates-mozilla cryptset 
+rc=0
+BOOTED tarch in 20s
+[arch] $ uname -r 
+6.18.71-2-lts 
+rc=0
+[arch] $ snapper --no-dbus -c root --machine-readable csv list --columns number,type,description 
+number,type,description
+0,single,current
+1,pre,pacman -Syu --noconfirm
+2,post,archlinux-keyring audit base boost-libs ca-certificates-mozilla cryptset 
+rc=0
+[arch] kernel 6.18.64-1-lts -> 6.18.71-2-lts restore snapshot 1
+[arch] $ unshare -m --propagation private bash /opt/s/s3_restore.sh 1 --no-copy 
+REFUSED: snapshot 1 has modules [6.18.64-1-lts 7.3.5-arch1-1] but no matching kernel in /boot [7.3.11-arch1-2 6.18.71-2-lts] or in the snapshot 
+rc=3
+[arch] $ unshare -m --propagation private bash /opt/s/s3_restore.sh 1 
+matches: 7.3.5-arch1-1|/mnt/top/@snapshots/1/snapshot/usr/lib/zmxos/boot/vmlinuz-linux 6.18.64-1-lts|/mnt/top/@snapshots/1/snapshot/usr/lib/zmxos/boot/vmlinuz-linux-lts
+RESTORE-OK default=7.3.5-arch1-1 
+rc=0
+BOOTED tarch in 20s
+[arch] $ uname -r; cat /etc/zmxstate; cat /home/marker; ls /boot /usr/lib/zmxos/boot /usr/lib/modules; snapper --no-dbu 
+6.18.64-1-lts
+before
+after
+/boot:
+efi
+grub
+initramfs-linux-lts.img
+initramfs-linux.img
+lost+found
+vmlinuz-linux
+vmlinuz-linux-lts
+
+/usr/lib/modules:
+6.18.64-1-lts
+7.3.5-arch1-1
+
+/usr/lib/zmxos/boot:
+initramfs-linux-lts.img
+initramfs-linux.img
+vmlinuz-linux
+vmlinuz-linux-lts
+number,type,description
+0,single,current
+1,pre,pacman -Syu --noconfirm
+2,post,archlinux-keyring audit base boost-libs ca-certificates-mozilla cryptset 
+rc=0
+[arch] $ systemctl --failed --no-legend; findmnt -no OPTIONS /; touch /root/w && echo writable; pacman -Dk; pacman -Qkq 
+rw,noatime,compress=zstd:1,space_cache=v2,subvolid=265,subvol=/@
+writable
+No database errors have been found!
+db-ok 
+rc=0
+[arch] VERDICT PASS {'old': '6.18.64-1-lts', 'new': '6.18.71-2-lts', 'booted': '6.18.64-1-lts', 'root': 'before', 'home': 'after', 'refused_without_copy': True}

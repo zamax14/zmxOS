@@ -1,0 +1,2 @@
+/decoy/btrfs /dev/vde4 ro,relatime,seclabel,discard=async,space_cache=v2,subvolid=5,subvol=/
+/decoy/plain /dev/vde1 ro,relatime,seclabel,norecovery

@@ -2,7 +2,7 @@
 
 Este documento es el inventario inicial de candidatos que zmxOS debe evaluar y ofrecer cuando sea viable. **No afirma que todos estén disponibles, sean redistribuibles o funcionen en las tres ediciones.** Nombres de producto no equivalen a nombres de paquetes. La investigación debe resolver canal, versión, hardware, dependencias, licencias y pruebas; herramientas que no sean viables deben quedar como no soportadas con explicación, no desaparecer del inventario.
 
-No instalar todo. Los módulos opcionales son seleccionables individualmente; el instalador y el gestor posterior consultarán un catálogo estructurado versionado. Preselecciones mínimas y presets son editables. Las alternativas no se deben instalar a la vez si entran en conflicto.
+No instalar todo. Los módulos opcionales son seleccionables individualmente; el instalador y el gestor posterior consultarán un catálogo estructurado versionado. **Toda herramienta es opcional:** aparece tanto durante la instalación como en el catálogo interno del sistema ya instalado, y nada opcional viene preseleccionado. Los presets solo marcan casillas cuando el usuario los elige, y son editables. Las alternativas no se deben instalar a la vez si entran en conflicto.
 
 ## 1. Sistema base y operación
 
@@ -11,7 +11,7 @@ No instalar todo. Los módulos opcionales son seleccionables individualmente; el
 | Base upstream | Kernel, bootloader, init/service manager, utilidades POSIX, coreutils, util-linux, system logging, CA certificates, locales, timezone, network/time synchronization; componentes apropiados según edición. |
 | Gestores | APT/dpkg (Debian), DNF/RPM (Fedora), Pacman (Arch); Flatpak y Flathub opcionales. Evaluar Nix, AppImage, Homebrew/Linuxbrew, Snap, AUR, Copr, repos terceros y proveedores solo si justifican valor, licencia y seguridad. No mezclar gestores nativos en la raíz. |
 | Terminal utilities | curl, wget, rsync, tar, gzip, zip/unzip, xz, zstd, 7-Zip, file, tree, jq, yq, ripgrep, fd, fzf, bat, eza, less, tldr, man, GNU findutils, GNU parallel, entr, watch, xdg-utils. |
-| Sistema/observación | htop, btop, fastfetch, ncdu, dust, lsof, strace, sysstat, lm-sensors, nvme-cli, smartmontools, pciutils, usbutils, dmidecode, inxi, stress-ng, fio; herramientas con privilegios según necesidad. |
+| Sistema/observación | htop, btop, fastfetch, ncdu, dust, lsof, strace, sysstat, lm-sensors, nvme-cli, smartmontools, pciutils, usbutils, dmidecode, inxi, stress-ng, fio; herramientas con privilegios según necesidad. Rendimiento de código: hyperfine, perf, bpftrace, heaptrack, samply, rr. |
 | Compilación base | GCC, Clang/LLVM, make, CMake, Ninja, pkg-config/pkgconf, binutils, libc headers, Git, GDB, LLDB, Valgrind, Meson, patchelf, ccache, autoconf, automake, libtool. |
 | Archivos/backup | Herramientas ext4/Btrfs/XFS según FS soportado, LUKS/cryptsetup, LVM, GParted, Disks, Snapper, Timeshift, BorgBackup, Restic, Déjà Dup, rclone, SMB/CIFS, NFS, SSHFS, Syncthing. No exigir varios motores de backup/snapshots. |
 | Seguridad/credenciales | Firewall upstream (nftables, firewalld, UFW según base), OpenSSH client/server opcional, keyrings de desktop, GnuPG, age, pass, KeePassXC, Bitwarden/1Password como opciones, SELinux/AppArmor según upstream, auditabilidad, usbguard opcional. No modificar seguridad por defecto para acomodar software. |
@@ -43,7 +43,7 @@ Cada sesión declarará conjunto mínimo funcional, aplicaciones predeterminadas
 | Prompt/plugins | Starship, Oh My Zsh, Zinit, Antidote, Fisher, zoxide, atuin (sin sync por defecto). |
 | Multiplexor | tmux, Zellij, GNU Screen. |
 | Dotfiles y entorno | chezmoi, GNU Stow, yadm, direnv, mise, asdf. Importar solo config autorizada, cambios revisables; no copiar secretos o chocar PATH. |
-| Productividad CLI/TUI | fzf, ripgrep, jq, yq, lazygit, lazydocker, GitHub CLI (gh), glab, tig, just, Task, watchexec, HTTPie, curlie, Jujutsu (jj), delta, difftastic. |
+| Productividad CLI/TUI | fzf, ripgrep, jq, yq, lazygit, lazydocker, GitHub CLI (gh), glab, tig, just, Task, watchexec, HTTPie, curlie, Jujutsu (jj), delta, difftastic. GitUI, Glow, asciinema. |
 
 ## 4. Lenguajes, SDK, runtimes y gestores
 
@@ -73,10 +73,14 @@ Los compiladores e intérpretes requieren prueba de versión y ejecución mínim
 |---|---|
 | Editores | VS Code, VSCodium, Zed, Neovim, Vim, Emacs, Helix, Kate, Micro, Geany, Sublime Text. |
 | IDE | JetBrains Toolbox/IDEs (IntelliJ IDEA, PyCharm, WebStorm, CLion, GoLand, Rider, DataGrip; revisar licencia), Android Studio, Eclipse, Qt Creator, GNOME Builder, Code::Blocks, RStudio/Posit. |
-| SCM y review | Git, Git LFS, GitHub CLI, GitLab CLI, lazygit, Meld, KDiff3, P4 client si soportado; firma SSH/GPG opcional sin exportar claves. |
-| APIs | Bruno, Postman, Insomnia, HTTPie, curl, gRPCurl, Protobuf tools, OpenAPI tooling, websocat. |
-| Testing/security dev | pre-commit, commitlint, Semgrep, Gitleaks, Trivy, Grype, Syft, pip-audit, OSV-Scanner, linters específicos, Playwright browsers/CLI y Cypress según elección. No ejecutar scanners ofensivos automáticamente. |
-| Docs/diagramas | Pandoc, Graphviz, Mermaid CLI, PlantUML, MkDocs, Sphinx, Doxygen, TeX Live opcional, Markdown editors. |
+| SCM y review | Git, Git LFS, GitHub CLI, GitLab CLI, lazygit, Meld, KDiff3, P4 client si soportado; firma SSH/GPG opcional sin exportar claves. Lefthook como alternativa a pre-commit. |
+| APIs | Bruno, Postman, Insomnia, HTTPie, curl, gRPCurl, Protobuf tools, OpenAPI tooling, websocat. mitmproxy, k6, oha, WireMock. |
+| Testing/security dev | pre-commit, commitlint, Semgrep, Gitleaks, Trivy, Grype, Syft, pip-audit, OSV-Scanner, linters específicos, Playwright browsers/CLI y Cypress según elección. No ejecutar scanners ofensivos automáticamente. ShellCheck, shfmt, actionlint, Hadolint, yamllint, typos, TruffleHog, Betterleaks. |
+| Docs/diagramas | Pandoc, Graphviz, Mermaid CLI, PlantUML, MkDocs, Sphinx, Doxygen, TeX Live opcional, Markdown editors. Zeal. |
+| Secretos de proyecto | SOPS con age, fnox, dotenvx; en equipo: OpenBao, Infisical, Doppler, Vault (solo clientes, sin servidor por defecto); gopass y rbw como clientes de contraseñas. Las claves privadas nunca se exportan. |
+| Identidad y llaves | Agente SSH por escritorio, llaves FIDO2/YubiKey (libfido2, yubikey-manager), firma de commits con SSH, identidades Git por carpeta. |
+| Funciones propias | `zmxos doctor` (diagnostica sin modificar) y asistente de identidad, ambos a petición del usuario. Después: preparación de proyectos y protección de secretos por repositorio. |
+| Evaluados y no ofrecidos | devenv, Devbox y pixi: se solapan con mise y uv. Se respetan si ya están instalados. |
 
 ## 6. Herramientas AI, agentes y modelos locales
 
@@ -124,10 +128,10 @@ No instalar juegos, ni iniciar sesión ni garantizar anti-cheat. Validar Steam s
 |---|---|
 | Containers | Docker Engine/CLI, Compose, Buildx, Podman, Podman Compose, Buildah, Skopeo, containerd/nerdctl, Distrobox, Toolbox, Dev Containers, dive, lazydocker. Evaluar rootless, sockets, ownership y conflictos. |
 | Kubernetes | kubectl, Helm, Kustomize, kind, minikube, k3d, k9s, kubectx/kubens, stern; clusters únicamente bajo selección, no servicios automáticos. |
-| IaC/config | Terraform, OpenTofu, Terragrunt, Pulumi, Ansible, Packer, Vagrant, policy tools (OPA/Conftest). Revisar licencias y alternativas por edición. |
-| Cloud CLIs | AWS CLI v2, Azure CLI, Google Cloud CLI, Cloudflare Wrangler/cloudflared, gh, doctl, flyctl, Render/Railway/Vercel CLI según valor y fuentes. No solicitar cuentas ni iniciar túneles. |
+| IaC/config | Terraform, OpenTofu, Terragrunt, Pulumi, Ansible, Packer, Vagrant, policy tools (OPA/Conftest). Revisar licencias y alternativas por edición. TFLint, Checkov, Infracost, Tilt, Argo CD CLI, Flux CLI, Dagger. |
+| Cloud CLIs | AWS CLI v2, Azure CLI, Google Cloud CLI, Cloudflare Wrangler/cloudflared, gh, doctl, flyctl, Render/Railway/Vercel CLI según valor y fuentes. No solicitar cuentas ni iniciar túneles. Credenciales: aws-vault, Granted. |
 | Virtualización | KVM, QEMU, libvirt/virsh, Virt-Manager, GNOME Boxes, virt-viewer, OVF tooling; VirtualBox opcional con atención a módulos/licencia. |
-| Red y acceso | OpenSSH, WireGuard, OpenVPN, Tailscale, NetBird, remmina/FreeRDP, mosh, iproute2, iputils, bind tools/dig, tcpdump/Wireshark, traceroute, netcat, iperf3, nmcli, nmap solo uso autorizado; no activar VPN/servidores o red avanzada sin acción del usuario. |
+| Red y acceso | OpenSSH, WireGuard, OpenVPN, Tailscale, NetBird, remmina/FreeRDP, mosh, iproute2, iputils, bind tools/dig, tcpdump/Wireshark, traceroute, netcat, iperf3, nmcli, nmap solo uso autorizado; no activar VPN/servidores o red avanzada sin acción del usuario. HTTPS local: mkcert, step-cli, Caddy; instalar la herramienta no implica confiar en su autoridad local. |
 | CI/local | act, GitLab Runner opcional, GitHub Actions local tooling, pre-commit. No registrar runners a cuentas automáticamente. |
 | Observabilidad | Prometheus, Grafana, OpenTelemetry Collector, Loki y clientes, opcional para desarrollo/servicios locales, sin exposición pública. |
 
@@ -135,7 +139,7 @@ No instalar juegos, ni iniciar sesión ni garantizar anti-cheat. Validar Steam s
 
 | Grupo | Candidatos |
 |---|---|
-| Relacionales | PostgreSQL/psql, MySQL/MariaDB, SQLite, DuckDB, SQL Server tools/servidor donde oficialmente viable; PostGIS, pgvector como extensiones evaluadas. |
+| Relacionales | PostgreSQL/psql, MySQL/MariaDB, SQLite, DuckDB, SQL Server tools/servidor donde oficialmente viable; PostGIS, pgvector como extensiones evaluadas. Migraciones y SQL: dbmate, Atlas (edición comunitaria), SQLFluff, usql, Harlequin. |
 | No relacionales | Redis o Valkey, MongoDB, Elasticsearch/OpenSearch, ClickHouse, Neo4j, Cassandra, Qdrant, Milvus, Chroma para dev según licencia/coste. |
 | Clientes gráficos | DBeaver, Beekeeper Studio, pgAdmin, MySQL Workbench, DataGrip (licencia), Redis Insight, MongoDB Compass, TablePlus donde soportado. |
 | Mensajería/servicios | RabbitMQ, Kafka, NATS, MinIO/equivalentes, localstack, mailpit; ejecutar de forma aislada en dev cuando convenga. |
@@ -153,7 +157,7 @@ No instalar juegos, ni iniciar sesión ni garantizar anti-cheat. Validar Steam s
 | Imagen/diseño | GIMP, Krita, Inkscape, Blender, FreeCAD, Darktable, RawTherapee, ImageMagick, design web/PWA cuando viable. |
 | Audio/video | VLC, mpv, FFmpeg, Audacity, Kdenlive, HandBrake, OBS, PipeWire utilities, codecs sujetos a licencias, no incluir protegidos sin permiso. |
 | Archivos | Ark/File Roller, p7zip/alternativas, Nextcloud desktop, Syncthing, rclone, SMB/NFS clients, archivado y cifrado. |
-| Accesorios | Calculadora, reloj, calendario, escaneo/impresión (CUPS, SANE si requerido), gestor de contraseñas, utilidades pantalla/batería. |
+| Accesorios | Calculadora, reloj, calendario, escaneo/impresión (CUPS, SANE si requerido), gestor de contraseñas, utilidades pantalla/batería. CopyQ, espanso (evaluar en Wayland). |
 
 ## 12. Presets editables (candidatos)
 

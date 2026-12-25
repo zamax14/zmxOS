@@ -1,0 +1,6 @@
+/decoy/btrfs /dev/vde4 ro,relatime,seclabel,discard=async,space_cache=v2,subvolid=5,subvol=/
+/decoy/luks /dev/mapper/decoyluks ro,relatime,seclabel,norecovery
+/decoy/lvm /dev/mapper/decoyvg-lv ro,relatime,seclabel,norecovery
+/decoy/plain /dev/vde1 ro,relatime,seclabel,norecovery
+decoyluks:1
+decoyvg-lv:1

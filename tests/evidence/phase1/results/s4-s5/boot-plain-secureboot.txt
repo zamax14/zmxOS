@@ -1,0 +1,17 @@
+BOOTED tcplain in 56s
+Fedora release 45 (Forty Five)
+7.3.11-300.fc45.x86_64
+SecureBoot=   1
+[    0.000000] secureboot: Secure boot enabled
+[    0.000000] Kernel is locked down from EFI Secure Boot mode; see man kernel_lockdown.7
+Enforcing
+denials=0
+● systemd-vconsole-setup.service loaded failed failed Virtual Console Setup
+/ /dev/vda3[/@] btrfs
+/home /dev/vda3[/@home] btrfs
+/.snapshots /dev/vda3[/@snapshots] btrfs
+/boot /dev/vda2 ext4
+/var/cache /dev/vda3[/@cache] btrfs
+/var/log /dev/vda3[/@log] btrfs
+/boot/efi /dev/vda1 vfat
+uid=1000(spike) gid=1000(spike) groups=1000(spike),10(wheel)

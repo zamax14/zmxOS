@@ -1,0 +1,7 @@
+---
+componentName: zmx
+strings: { productName: spike, shortProductName: spike, version: "0", shortVersion: "0", versionedName: spike 0, shortVersionedName: spike 0, bootloaderEntryName: spike }
+images: {}
+slideshow: "show.qml"
+slideshowAPI: 1
+style: { SidebarBackground: "#292F34", SidebarText: "#FFFFFF", SidebarTextCurrent: "#292F34", SidebarBackgroundCurrent: "#D35400" }
