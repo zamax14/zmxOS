@@ -16,6 +16,7 @@ Consulted 2026-12-25. RES reports use documentation and package metadata only. S
 | RES-10 | Updates, recovery, security, licences, QA | [report](RES-10-security-recovery-qa.md) | [csv](../compatibility/RES-10.csv) | Complete for planning |
 | RES-11 | Developer utilities: secrets, keys, quality, performance | [report](RES-11-developer-utilities.md) | [csv](../compatibility/RES-11.csv) | Complete for planning; not independently reviewed |
 | SPK-01 | Spikes S1, S2, S3 | [report](SPK-01-phase1-s1-s3.md) | [evidence](../tests/evidence/phase1/README.md) | Done in VMs; not independently reviewed |
+| SPK-02 | Spikes S4, S5 | [report](SPK-02-phase1-s4-s5.md) | [evidence](../tests/evidence/phase1/README.md) | Done in Fedora VMs; not independently reviewed |
 
 ## Coverage
 | Requirement | Reports | | Catalog section | Matrix |
