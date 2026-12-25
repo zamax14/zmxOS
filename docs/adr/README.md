@@ -11,8 +11,8 @@ An ADR moves to Accepted only through its listed gate or an explicit owner decis
 | [003](003-iso-build.md) | Native ISO builder per base | Proposed | S6 |
 | [004](004-installer.md) | Pinned, patched Calamares | Proposed | S4, S5, T-INS-02, T-INS-03 |
 | [005](005-provisioning-handoff.md) | Optional software at first boot and first login | Proposed | S8, T-FLT-01, T-FLT-03 |
-| [006](006-storage-and-recovery.md) | Storage layout and rollback | Proposed | S3 |
-| [007](007-provisioning-engine.md) | Small engine over native managers | Proposed | S1, S2 |
+| [006](006-storage-and-recovery.md) | Storage layout and rollback | Accepted; encryption pending | S3 passed; T-INS-02 |
+| [007](007-provisioning-engine.md) | Small engine over native managers | Accepted | S1, S2 passed |
 | [008](008-catalog-and-profiles.md) | Declarative TOML catalog and profiles | Proposed | Contract review, Phase 2 |
 | [009](009-privilege-separation.md) | One-shot validated root helper | Proposed | T-SEC-03 |
 | [010](010-user-interface.md) | CLI contract with a small Kirigami chooser | Selection rule Accepted; rest Proposed | Phase 3 prototype |

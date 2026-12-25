@@ -16,7 +16,7 @@
 TUF: no native client in the three managers. minisign: a second key system. OBS-signed repositories: less work, but the server holds the key.
 
 ## Consequences
-- mise is not in Debian or Fedora repositories, so it needs a zmxOS package or a hash-pinned binary (S1).
+- mise is not in Debian or Fedora repositories, so it needs a zmxOS package or a hash-pinned binary. S1 showed one upstream binary runs on all three bases; packaging is decided in S7.
 - Some tools on Arch, such as Microsoft's VS Code build, are manual only.
 - Key loss or theft is the main single-maintainer risk; rotation is rehearsed in T-SEC-02.
 

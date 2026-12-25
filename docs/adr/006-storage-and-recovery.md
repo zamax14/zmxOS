@@ -1,6 +1,6 @@
 # ADR 006: Storage layout and rollback
 
-**Status:** Proposed. **Requirements:** R02, R11. **Gate:** spike S3. **Evidence:** [RES-03](../../research/RES-03-installer-rescue.md), [RES-10](../../research/RES-10-security-recovery-qa.md).
+**Status:** Accepted for layout and restore (S3 passed 2026-12-25, [SPK-01](../../research/SPK-01-phase1-s1-s3.md)); encryption still needs T-INS-02. **Requirements:** R02, R11. **Gate:** spike S3. **Evidence:** [RES-03](../../research/RES-03-installer-rescue.md), [RES-10](../../research/RES-10-security-recovery-qa.md).
 
 ## Decision
 | Item | Choice |
@@ -14,12 +14,14 @@
 | Backup | Restic with Déjà Dup; Borg with Vorta as the alternative |
 
 **Recovery rules.** Root snapshots exclude `/boot` and the ESP, so:
-1. **Order on Arch:** copy `/boot` into root, then snapshot, then upgrade. Arch replaces kernels in place, including `linux-lts`, so an older snapshot usually matches only its own copy.
+1. **Order on all bases:** copy `/boot` into root, then snapshot, then upgrade, then copy again so boot and timer snapshots are current. Arch replaces kernels in place, including `linux-lts`, so an older snapshot usually matches only its own copy.
 2. **Restore** looks for a kernel whose modules exist in the snapshot: first in `/boot`, then in the snapshot's own copy, which it writes back. It refuses only when neither exists.
 3. Restore also regenerates the initramfs when needed and makes the matching kernel the default boot entry.
 4. Kernel cleanup must not strand a retained snapshot. If it does, that snapshot is marked "files only, not bootable".
 5. If the snapshot before an update fails (for example, no space), the zmxOS update stops and says why. The user can continue only by an explicit choice.
 6. A rescue command, `zmxos-bootfix`, reinstalls the bootloader and initramfs from Live. It shows its commands first and changes one confirmed target.
+
+7. `/.snapshots` is a top-level subvolume, and restore runs in a private mount namespace.
 
 `linux-lts` is always installed on Arch. It protects against a bad kernel update; it does not make old snapshots bootable.
 
