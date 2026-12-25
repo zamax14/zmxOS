@@ -1,6 +1,6 @@
 # ADR 014: QA harness and gates
 
-**Status:** Proposed. **Requirements:** R13, R14. **Gate:** spike S5. **Evidence:** [RES-10](../../research/RES-10-security-recovery-qa.md), [RES-03](../../research/RES-03-installer-rescue.md).
+**Status:** Accepted (S5 passed 2026-12-25, [SPK-02](../../research/SPK-02-phase1-s4-s5.md)). **Requirements:** R13, R14. **Gate:** spike S5. **Evidence:** [RES-10](../../research/RES-10-security-recovery-qa.md), [RES-03](../../research/RES-03-installer-rescue.md).
 
 ## Decision
 - **pytest driving QEMU** over QMP and serial, with testinfra for state checks. Test tooling runs in a container, so nothing is installed on the host.
@@ -10,7 +10,7 @@
 - A failing edition is held back without blocking the others.
 
 ## Coordinator note
-RES-03 recommended openQA because Calamares has no unattended mode. RES-10 found its recommended 8 GB per worker too heavy for a 14 GB host. We start with pytest and QEMU. S5 decides how to drive the installer GUI: accessibility automation first, os-autoinst alone as fallback.
+RES-03 recommended openQA because Calamares has no unattended mode. RES-10 found its recommended 8 GB per worker too heavy for a 14 GB host. We start with pytest and QEMU. S5 settled the driver: AT-SPI to find controls and check state, real key presses to type. os-autoinst is not needed.
 
 ## Consequences
 We write a small harness instead of operating a service. Upstream Debian and Fedora openQA suites serve as reference scenarios.

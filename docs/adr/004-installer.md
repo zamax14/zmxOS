@@ -1,6 +1,6 @@
 # ADR 004: Pinned, patched Calamares
 
-**Status:** Proposed. **Requirements:** R02, R12. **Gate:** spikes S4 and S5. **Evidence:** [RES-03](../../research/RES-03-installer-rescue.md).
+**Status:** Proposed; S4 and S5 passed on Fedora 2026-12-25 ([SPK-02](../../research/SPK-02-phase1-s4-s5.md)). T-INS-02, and T-INS-03 on Debian and Arch, still pending. **Requirements:** R02, R12. **Gate:** spikes S4 and S5. **Evidence:** [RES-03](../../research/RES-03-installer-rescue.md).
 
 ## Decision
 Use Calamares on all editions, limited to locale, keyboard, disk, user, base image and bootloader. Build one pinned version (3.4.3 plus reviewed patches) per edition.
@@ -10,6 +10,7 @@ Use Calamares on all editions, limited to locale, keyboard, disk, user, base ima
 - Cancel is disabled once disk changes start. Before that point it leaves every disk untouched.
 - MVP modes: "erase disk" and "manual". "Alongside", "replace" and NTFS resize stay hidden until tested.
 - Final confirmation is always on. No partitioning choice is preselected.
+- **From S4:** the target disk must be chosen explicitly, because Calamares may preselect a volume on another disk. Fedora uses a zmxOS boot step instead of `sb-shim`. The Live and installed systems share one SELinux policy version.
 - The catalog never passes through Calamares' package modules (ADR 005, ADR 010).
 - Never enable the option that dumps global storage: it holds the obfuscated disk passphrase.
 
