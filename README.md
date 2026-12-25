@@ -1,3 +1,5 @@
+![zmxOS — Your development environment, not just your operating system.](assets/branding/banner.png)
+
 # zmxOS
 
 **Your development environment, not just your operating system.**
