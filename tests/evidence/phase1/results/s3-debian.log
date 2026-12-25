@@ -1,0 +1,127 @@
+BOOTED tdeb in 20s
+[debian] $ echo before > /etc/zmxstate; echo before > /home/marker; sync 
+ 
+rc=0
+[debian] $ uname -r 
+6.12.94+deb13-amd64 
+rc=0
+[debian] $ rm -f /etc/resolv.conf; echo nameserver 10.0.2.3 > /etc/resolv.conf 
+ 
+rc=0
+[debian] $ snapper --no-dbus -c root --machine-readable csv list --columns number,type,description 
+number,type,description
+0,single,current
+1,single,boot
+2,single,boot
+3,single,boot
+4,single,boot 
+rc=0
+[debian] $ export DEBIAN_FRONTEND=noninteractive; apt-get -qq update && apt-get -yqq full-upgrade >/dev/null 2>&1 && cur= 
+old=6.12.94+deb13-amd64 new=6.12.117+deb13-amd64 
+rc=0
+[debian] $ echo after > /etc/zmxstate; echo after > /home/marker; df -h /boot | tail -1 
+/dev/vda2       1.5G   62M  1.3G   5% /boot 
+rc=0
+[debian] $ uname -r; cat /etc/zmxstate; cat /home/marker; ls /boot /usr/lib/zmxos/boot /usr/lib/modules; snapper --no-dbu 
+6.12.94+deb13-amd64
+after
+after
+/boot:
+System.map-6.12.117+deb13-amd64
+config-6.12.117+deb13-amd64
+efi
+grub
+initrd.img-6.12.117+deb13-amd64
+lost+found
+vmlinuz-6.12.117+deb13-amd64
+
+/usr/lib/modules:
+6.12.117+deb13-amd64
+
+/usr/lib/zmxos/boot:
+System.map-6.12.117+deb13-amd64
+System.map-6.12.94+deb13-amd64
+config-6.12.117+deb13-amd64
+config-6.12.94+deb13-amd64
+initrd.img-6.12.117+deb13-amd64
+initrd.img-6.12.94+deb13-amd64
+vmlinuz-6.12.117+deb13-amd64
+vmlinuz-6.12.94+deb13-amd64
+number,type,description
+0,single,current
+1,single,boot
+2,single,boot
+3,single,boot
+4,single,boot
+5,pre,apt
+6,post,apt
+7,pre,apt
+8,post,apt 
+rc=0
+BOOTED tdeb in 20s
+[debian] $ uname -r 
+6.12.117+deb13-amd64 
+rc=0
+[debian] $ snapper --no-dbus -c root --machine-readable csv list --columns number,type,description 
+number,type,description
+0,single,current
+1,single,boot
+2,single,boot
+3,single,boot
+4,single,boot
+5,pre,apt
+6,post,apt
+7,pre,apt
+8,post,apt
+9,single,boot 
+rc=0
+[debian] kernel 6.12.94+deb13-amd64 -> 6.12.117+deb13-amd64 restore snapshot 5
+[debian] $ unshare -m --propagation private bash /opt/s/s3_restore.sh 5 --no-copy 
+REFUSED: snapshot 5 has modules [6.12.94+deb13-amd64] but no matching kernel in /boot [6.12.117+deb13-amd64] or in the snapshot 
+rc=3
+[debian] $ unshare -m --propagation private bash /opt/s/s3_restore.sh 5 
+matches: 6.12.94+deb13-amd64|/mnt/top/@snapshots/5/snapshot/usr/lib/zmxos/boot/vmlinuz-6.12.94+deb13-amd64
+RESTORE-OK default=6.12.94+deb13-amd64 
+rc=0
+BOOTED tdeb in 16s
+[debian] $ uname -r; cat /etc/zmxstate; cat /home/marker; ls /boot /usr/lib/zmxos/boot /usr/lib/modules; snapper --no-dbu 
+6.12.94+deb13-amd64
+before
+after
+/boot:
+System.map-6.12.94+deb13-amd64
+config-6.12.94+deb13-amd64
+efi
+grub
+initrd.img-6.12.94+deb13-amd64
+lost+found
+unmatched
+vmlinuz-6.12.94+deb13-amd64
+
+/usr/lib/modules:
+6.12.94+deb13-amd64
+
+/usr/lib/zmxos/boot:
+System.map-6.12.94+deb13-amd64
+config-6.12.94+deb13-amd64
+initrd.img-6.12.94+deb13-amd64
+vmlinuz-6.12.94+deb13-amd64
+number,type,description
+0,single,current
+1,single,boot
+2,single,boot
+3,single,boot
+4,single,boot
+5,pre,apt
+6,post,apt
+7,pre,apt
+8,post,apt
+9,single,boot
+10,single,boot 
+rc=0
+[debian] $ systemctl --failed --no-legend; findmnt -no OPTIONS /; touch /root/w && echo writable; dpkg --audit; apt-get c 
+rw,noatime,compress=zstd:1,discard=async,space_cache=v2,subvolid=272,subvol=/@
+writable
+db-ok 
+rc=0
+[debian] VERDICT PASS {'old': '6.12.94+deb13-amd64', 'new': '6.12.117+deb13-amd64', 'booted': '6.12.94+deb13-amd64', 'root': 'before', 'home': 'after', 'refused_without_copy': True}

@@ -1,0 +1,100 @@
+$ echo before > /etc/zmxstate; echo before > /home/marker; sync 
+ 
+rc=0
+$ uname -r 
+7.2.11-300.fc45.x86_64 
+rc=0
+$ dnf5 -yq upgrade 'kernel*' >/dev/null 2>&1; old=$(uname -r); dnf5 -yq --setopt=protect_running_kernel=0 remove 
+kernel-core-7.3.11-300.fc45.x86_64 
+rc=0
+$ echo after > /etc/zmxstate; echo after > /home/marker; df -h /boot | tail -1 
+/dev/vda2       1.5G   66M  1.3G   5% /boot 
+rc=0
+$ uname -r; cat /etc/zmxstate; cat /home/marker; ls /boot /usr/lib/zmxos/boot /usr/lib/modules; snapper --no-dbu 
+7.2.11-300.fc45.x86_64
+after
+after
+/boot:
+System.map-7.3.11-300.fc45.x86_64
+config-7.3.11-300.fc45.x86_64
+efi
+grub2
+initramfs-7.3.11-300.fc45.x86_64.img
+loader
+lost+found
+symvers-7.3.11-300.fc45.x86_64.xz
+vmlinuz-7.3.11-300.fc45.x86_64
+
+/usr/lib/modules:
+7.3.11-300.fc45.x86_64
+
+/usr/lib/zmxos/boot:
+System.map-7.2.11-300.fc45.x86_64
+System.map-7.3.11-300.fc45.x86_64
+config-7.2.11-300.fc45.x86_64
+config-7.3.11-300.fc45.x86_64
+initramfs-7.2.11-300.fc45.x86_64.img
+initramfs-7.3.11-300.fc45.x86_64.img
+vmlinuz-7.2.11-300.fc45.x86_64
+vmlinuz-7.3.11-300.fc45.x86_64
+number,type,description
+0,single,current
+1,single,dnf-pre
+2,single,dnf-post
+3,single,dnf-pre
+4,single,dnf-post 
+rc=0
+NOT BOOTED
+$ uname -r 
+7.3.11-300.fc45.x86_64 
+rc=0
+$ unshare -m --propagation private bash /opt/s/s3_restore.sh 1 --no-copy 
+REFUSED: snapshot 1 has modules [7.2.11-300.fc45.x86_64] but no matching kernel in /boot [7.3.11-300.fc45.x86_64] or in the snapshot 
+rc=3
+$ unshare -m --propagation private bash /opt/s/s3_restore.sh 1 
+matches: 7.2.11-300.fc45.x86_64|/mnt/top/@snapshots/1/snapshot/usr/lib/zmxos/boot/vmlinuz-7.2.11-300.fc45.x86_64
+RESTORE-OK default=7.2.11-300.fc45.x86_64
+dracut[E]: No '/dev/log' or 'logger' included for syslog logging 
+rc=0
+$ uname -r; cat /etc/zmxstate; cat /home/marker; ls /boot /usr/lib/zmxos/boot /usr/lib/modules; snapper --no-dbu 
+7.2.11-300.fc45.x86_64
+before
+after
+/boot:
+System.map-7.2.11-300.fc45.x86_64
+System.map-7.3.11-300.fc45.x86_64
+config-7.2.11-300.fc45.x86_64
+config-7.3.11-300.fc45.x86_64
+efi
+grub2
+initramfs-7.2.11-300.fc45.x86_64.img
+initramfs-7.3.11-300.fc45.x86_64.img
+loader
+lost+found
+symvers-7.2.11-300.fc45.x86_64.xz
+symvers-7.3.11-300.fc45.x86_64.xz
+vmlinuz-7.2.11-300.fc45.x86_64
+vmlinuz-7.3.11-300.fc45.x86_64
+
+/usr/lib/modules:
+7.2.11-300.fc45.x86_64
+
+/usr/lib/zmxos/boot:
+System.map-7.2.11-300.fc45.x86_64
+config-7.2.11-300.fc45.x86_64
+initramfs-7.2.11-300.fc45.x86_64.img
+vmlinuz-7.2.11-300.fc45.x86_64
+number,type,description
+0,single,current
+1,single,dnf-pre
+2,single,dnf-post
+3,single,dnf-pre
+4,single,dnf-post 
+rc=0
+$ systemctl --failed --no-legend; findmnt -no OPTIONS /; touch /root/w && echo writable; getenforce; dnf5 check  
+rw,noatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=266,subvol=/@
+writable
+Enforcing
+db-ok 
+rc=0
+VERDICT PASS {'old': '7.2.11-300.fc45.x86_64', 'new': '7.3.11-300.fc45.x86_64', 'booted': '7.2.11-300.fc45.x86_64', 'root': 'before', 'home': 'after', 'refused_without_copy': True}
