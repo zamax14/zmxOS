@@ -9,7 +9,7 @@ Updated 2026-12-25. Levels are the coordinator's judgement, not measurements.
 | K03 | Rollback promised but the kernel does not match | High | Snapshot carries its own `/boot` copy on Arch; matching kernel restored or refused; T-REC-01, T-REC-02 | Failed boot after restore |
 | K04 | Signing key lost or stolen | High | Offline primary, revocation certificate, rehearsed rotation | T-SEC-02 failure |
 | K05 | Root helper accepts hostile input | High | IDs only, plan recomputed, fuzzing, independent review | T-SEC-03 failure |
-| K06 | Fedora installer integration fails | High | Early spike S4; native installer as fallback for that edition | S4 result |
+| K06 | Fedora installer integration fails (S4 passed in a VM) | Medium | Early spike S4; native installer as fallback for that edition | S4 result |
 | K07 | Debian Podman 5.4.2 vulnerable (CVE-2026-57231) | High | Digest-pinned images, clean environment, warning, recheck before release | Debian tracker |
 | K08 | Kernel update breaks NVIDIA | High | Previous kernel kept; module check before default; T-GPU-01 | Missing module |
 | K09 | Third-party package or registry compromise | High | Closed method list, digests, no AUR/Copr defaults, delay on new releases | Advisory feeds |

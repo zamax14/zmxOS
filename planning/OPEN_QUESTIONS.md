@@ -38,8 +38,8 @@ None blocks phase 1 (spikes S1 to S6 and S8), which still needs its own approval
 | E01 | Own adapters or mise for system packages | **Answered** by S1: own adapters |
 | E02 | Accuracy of native previews | **Answered** by S2: 94 of 94 exact |
 | E03 | Restore with encryption and separate `/boot` | **Answered** by S3: works on three bases |
-| E04 | Fedora with Calamares and SELinux | S4 |
-| E05 | Installer automation | S5 |
+| E04 | Fedora with Calamares and SELinux | **Answered** by S4: works, with our own boot step |
+| E05 | Installer automation | **Answered** by S5: 10 of 10 |
 | E06 | Build size limits and signed chain reuse | S6 |
 | E07 | NVIDIA 620 on Debian with Secure Boot | T-GPU-01 |
 | E08 | Phoenix1 with ROCm, no override | T-GPU-02 |
