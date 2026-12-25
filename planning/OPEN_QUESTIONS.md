@@ -35,9 +35,9 @@ None blocks phase 1 (spikes S1 to S6 and S8), which still needs its own approval
 ## Needs evidence
 | ID | Question | Settled by |
 |---|---|---|
-| E01 | Own adapters or mise for system packages | S1 |
-| E02 | Accuracy of native previews | S2 |
-| E03 | Restore with encryption and separate `/boot` | S3 |
+| E01 | Own adapters or mise for system packages | **Answered** by S1: own adapters |
+| E02 | Accuracy of native previews | **Answered** by S2: 94 of 94 exact |
+| E03 | Restore with encryption and separate `/boot` | **Answered** by S3: works on three bases |
 | E04 | Fedora with Calamares and SELinux | S4 |
 | E05 | Installer automation | S5 |
 | E06 | Build size limits and signed chain reuse | S6 |

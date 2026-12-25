@@ -1,17 +1,18 @@
 # Project state
 
-**Updated:** 2026-12-25. **Phase:** 0, research and planning. **Product code:** none. **Tests run:** none.
+**Updated:** 2026-12-25. **Phase:** 1, spikes. **Product code:** none. **Tests run:** spikes S1, S2 and S3 in VMs, all concluded.
 
 ## Resume here
 1. Read this file, [PLAN.md](PLAN.md), then [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
 2. Open the ADR and report for the area you will touch. Do not reload every report.
-3. Check that the owner approved the phase. Phase 0 approval does not cover phase 1.
+3. Check what the owner approved. S1 to S3 were approved and are done; S4 onwards is not approved yet.
 
 ## Done
 - Eleven research reports and eleven matrices: [index](../research/index.md), [compatibility](../compatibility/README.md)
 - Developer utilities added at the owner's request ([RES-11](../research/RES-11-developer-utilities.md)); this part has not had an independent review
 - Fourteen ADRs: [index](../docs/adr/README.md). Accepted by the owner: staged path, Debian first, Sway plus Hyprland on Arch
 - Plan, validation strategy, risks and open questions
+- Spikes S1, S2, S3: own adapters chosen, previews exact, encrypted restore works ([SPK-01](../research/SPK-01-phase1-s1-s3.md)). ADR 006 and 007 accepted through their gates; not independently reviewed
 - Independent review: 24 findings (2 blockers), all addressed in the text on 2026-12-25. The fixes were not re-reviewed by a second agent
 
 ## Gate A
@@ -26,7 +27,7 @@
 Final approval of Gate A belongs to the owner.
 
 ## Next action
-**Phase 1, spikes S1, S2 and S3**, in disposable VMs. Needs owner approval, because it downloads images and runs VMs.
+**Spikes S4 (Calamares on Fedora and the other-disk bug) and S5 (driving the installer).** S6 and S8 can run in parallel. They need owner approval.
 S7 opens phase 2 and needs Q02 answered first.
 
 ## Notes for the next session
