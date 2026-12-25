@@ -1,0 +1,10 @@
+vmA RUN r1 tree=fix installer_rc=0 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=78
+vmA RUN r2 tree=fix installer_rc=0 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=84
+vmA RUN r3 tree=fix installer_rc=0 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=70
+vmA RUN r4 tree=fix installer_rc=0 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=83
+vmA RUN r5 tree=fix installer_rc=0 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=71
+vmB RUN r1 tree=fix installer_rc=0 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=76
+vmB RUN r2 tree=fix installer_rc=0 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=87
+vmB RUN r3 tree=fix installer_rc=0 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=69
+vmB RUN r4 tree=fix installer_rc=0 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=81
+vmB RUN r5 tree=fix installer_rc=0 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=73

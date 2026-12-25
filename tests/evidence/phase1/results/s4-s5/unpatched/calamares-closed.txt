@@ -1,0 +1,2 @@
+      1      "Successfully closed mapper device /dev/mapper/decoyluks." 
+      1      "Successfully closed mapper device /dev/mapper/decoyvg-lv." 

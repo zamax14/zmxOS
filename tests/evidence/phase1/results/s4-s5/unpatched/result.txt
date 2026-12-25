@@ -1,0 +1,1 @@
+RUN unpatched tree=base installer_rc=0 decoy_open_state=CHANGED decoy_bytes=identical decoy_sectors_written=0 seconds=68

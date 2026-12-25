@@ -1,6 +1,6 @@
-# Phase 1 evidence: S1, S2, S3
+# Phase 1 evidence: S1 to S5
 
-Report: [SPK-01](../../../research/SPK-01-phase1-s1-s3.md). The scripts are throwaway spike code, not product code.
+Reports: [SPK-01](../../../research/SPK-01-phase1-s1-s3.md), [SPK-02](../../../research/SPK-02-phase1-s4-s5.md). The scripts are throwaway spike code, not product code.
 
 - `results/`: `s1-*` and `s2-*` as JSON lines, `s3-*` as logs. `s3-fedora.log` includes failed boots caused by the harness not draining the serial console.
 - `scripts/check_s2.py` recomputes the S2 verdict from the results.
@@ -15,3 +15,9 @@ Report: [SPK-01](../../../research/SPK-01-phase1-s1-s3.md). The scripts are thro
 | Fedora-Cloud-Base-Generic-45-1.4.x86_64.qcow2 | `50bdc5e70f6a24f540932d15411c1c6ae9fcfa40fb990d876d83c5cc823b2ad0` |
 | Arch-Linux-x86_64-cloudimg-20261215.640028.qcow2 | `3de1de012f79d1a1f7b06be245563f37074f02502361016419e3dcb35e64cb29` |
 | mise-v2026.12.18-linux-x64 | `a893a2fe6f59886986587b6aaa982cd0d7f978eba68b30a5e0959ad564183438` |
+
+## S4 and S5
+- `results/s4-s5/`: `repeat-10.txt` is the counted batch, `repeat-invalid-first-batch.txt` the discarded one; `unpatched/`, `plain/` and `luks/` hold the decoy state before and after.
+- `scripts/calamares/` is the installer configuration, `s4_build.sh` and `s4_image.sh` build it, `s4_run.sh` runs one install, `drive.py` drives the window, `shim.sh` tries the stock shim mode.
+- Sources: Calamares tag `v3.4.3` with commit `201bcb812`; `2568.patch` SHA-256 `21f7b9c011c9caa5a51f5f913db3cf83a80d78763f181eafe2fff882c3597a9b`. Pack both trees as `base.tar` and `fix.tar`.
+- `s4_run.sh` erases the 14 GiB disk of the VM it runs in and refuses to run outside KVM. All passwords in the scripts are test values.

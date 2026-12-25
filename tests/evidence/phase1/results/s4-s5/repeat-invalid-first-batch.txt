@@ -1,0 +1,7 @@
+RUN r1 tree=fix installer_rc=134 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=14
+RUN r1 tree=fix installer_rc=134 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=15
+RUN r2 tree=fix installer_rc=134 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=15
+RUN r3 tree=fix installer_rc=134 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=14
+RUN r3 tree=fix installer_rc=134 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=15
+RUN r4 tree=fix installer_rc=134 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=15
+RUN r5 tree=fix installer_rc=134 decoy_open_state=kept decoy_bytes=identical decoy_sectors_written=0 seconds=14
